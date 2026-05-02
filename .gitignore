@@ -1,0 +1,42 @@
+# ── Source data (download from Kaggle, do not commit) ──────────────────────────
+apple_global_sales_dataset.csv
+data/raw/
+
+# ── Jupyter ─────────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── Python ──────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual environments ─────────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+.conda/
+
+# ── Spark ───────────────────────────────────────────────────────────────────────
+spark-warehouse/
+metastore_db/
+derby.log
+
+# ── Environment & secrets ────────────────────────────────────────────────────────
+.env
+.env.*
+*.secret
+
+# ── OS ──────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── IDEs ────────────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.iml

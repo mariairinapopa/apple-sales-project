@@ -1,0 +1,24 @@
+# Core
+pyspark==3.5.0
+
+# Data manipulation
+pandas>=2.0.0
+
+# Visualisation
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Statistics (used for VIF / multicollinearity check)
+statsmodels>=0.14.0
+
+# Notebook
+jupyter>=1.0.0
+ipykernel>=6.0.0
+
+# ── Notes ───────────────────────────────────────────────────────────────────────
+# GraphFrames is not installable via pip. It is loaded at runtime via:
+#   os.environ['PYSPARK_SUBMIT_ARGS'] = '--packages graphframes:graphframes:0.8.3-spark3.5-s_2.12 pyspark-shell'
+# No pip install needed for GraphFrames.
+#
+# MinIO and NiFi are infrastructure components, not Python packages.
+# See README.md for setup instructions.

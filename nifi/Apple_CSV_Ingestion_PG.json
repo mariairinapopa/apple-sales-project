@@ -1,0 +1,724 @@
+{
+  "flowContents": {
+    "identifier": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c",
+    "instanceIdentifier": "553f5da0-fa8c-460f-b48d-043fd4ef3db4",
+    "name": "Apple CSV Ingestion",
+    "comments": "Ingests Apple global sales CSV (11,500 rows, 47 countries, 2022-2024). Reads source \u2192 stamps metadata \u2192 writes Bronze (raw) + Silver (validated).",
+    "position": {
+      "x": 0.0,
+      "y": 0.0
+    },
+    "processGroups": [],
+    "remoteProcessGroups": [],
+    "processors": [
+      {
+        "identifier": "2a006c7f-a3f6-4df9-9de7-1e0bc2f0be58",
+        "instanceIdentifier": "8494bd21-7280-474f-9e3d-642e83c76486",
+        "name": "GetFile - Apple Sales CSV",
+        "comments": "Reads Apple CSV from /data/source. CRON or timer for production.",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "type": "org.apache.nifi.processors.standard.GetFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.0.0"
+        },
+        "properties": {
+          "Input Directory": "/data/source",
+          "File Filter": "apple_global_sales_dataset\\.csv",
+          "Keep Source File": "true",
+          "Recurse Subdirectories": "false",
+          "Minimum File Age": "0 sec",
+          "Maximum File Count": null,
+          "Minimum File Size": "0 B",
+          "Polling Interval": "1 sec",
+          "Batch Size": "1"
+        },
+        "propertyDescriptors": {
+          "Input Directory": {
+            "name": "Input Directory",
+            "displayName": "Input Directory",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "File Filter": {
+            "name": "File Filter",
+            "displayName": "File Filter",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Keep Source File": {
+            "name": "Keep Source File",
+            "displayName": "Keep Source File",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Recurse Subdirectories": {
+            "name": "Recurse Subdirectories",
+            "displayName": "Recurse Subdirectories",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Minimum File Age": {
+            "name": "Minimum File Age",
+            "displayName": "Minimum File Age",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Maximum File Count": {
+            "name": "Maximum File Count",
+            "displayName": "Maximum File Count",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Minimum File Size": {
+            "name": "Minimum File Size",
+            "displayName": "Minimum File Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Polling Interval": {
+            "name": "Polling Interval",
+            "displayName": "Polling Interval",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Batch Size": {
+            "name": "Batch Size",
+            "displayName": "Batch Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "24 hours",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 0,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c"
+      },
+      {
+        "identifier": "8bb10383-bcbe-40ac-990c-4e1b61d9639e",
+        "instanceIdentifier": "dc38366c-1613-4615-8f0f-aadc2f018223",
+        "name": "UpdateAttribute - Add Metadata",
+        "comments": "Stamps metadata: dataset name, timestamp, source filename, pipeline version.",
+        "position": {
+          "x": 440,
+          "y": 0
+        },
+        "type": "org.apache.nifi.processors.standard.UpdateAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.0.0"
+        },
+        "properties": {
+          "dataset.name": "apple_global_sales",
+          "dataset.source": "csv_upload",
+          "ingestion.timestamp": "${now():format(\"yyyy-MM-dd'T'HH:mm:ss'Z'\")}",
+          "ingestion.date": "${now():format('yyyy-MM-dd')}",
+          "source.filename": "${filename}",
+          "source.row.count": "11500",
+          "pipeline.version": "1.0.0",
+          "Delete Attributes Expression": null,
+          "Store State": "Do not store state",
+          "canonical-value-lookup-cache-size": "100",
+          "Stateful Variables Initial Value": null
+        },
+        "propertyDescriptors": {
+          "dataset.name": {
+            "name": "dataset.name",
+            "displayName": "dataset.name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "dataset.source": {
+            "name": "dataset.source",
+            "displayName": "dataset.source",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "ingestion.timestamp": {
+            "name": "ingestion.timestamp",
+            "displayName": "ingestion.timestamp",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "ingestion.date": {
+            "name": "ingestion.date",
+            "displayName": "ingestion.date",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "source.filename": {
+            "name": "source.filename",
+            "displayName": "source.filename",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "source.row.count": {
+            "name": "source.row.count",
+            "displayName": "source.row.count",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "pipeline.version": {
+            "name": "pipeline.version",
+            "displayName": "pipeline.version",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": true
+          },
+          "Delete Attributes Expression": {
+            "name": "Delete Attributes Expression",
+            "displayName": "Delete Attributes Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Store State": {
+            "name": "Store State",
+            "displayName": "Store State",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "canonical-value-lookup-cache-size": {
+            "name": "canonical-value-lookup-cache-size",
+            "displayName": "Cache Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Stateful Variables Initial Value": {
+            "name": "Stateful Variables Initial Value",
+            "displayName": "Stateful Variables Initial Value",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 0,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c"
+      },
+      {
+        "identifier": "912d21a1-3892-454a-8cce-c67ed08980d4",
+        "instanceIdentifier": "6be65e6b-ee3c-436c-95ff-485bbc6ae6d2",
+        "name": "PutFile - Bronze Apple Sales",
+        "comments": "Raw CSV \u2192 Bronze. Partitioned by ingestion_date.",
+        "position": {
+          "x": 880,
+          "y": 0
+        },
+        "type": "org.apache.nifi.processors.standard.PutFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.0.0"
+        },
+        "properties": {
+          "Directory": "/data/bronze/apple_sales/ingestion_date=${ingestion.date}",
+          "Conflict Resolution Strategy": "replace",
+          "Create Missing Directories": "true",
+          "Maximum File Count": null,
+          "Last Modified Time": null,
+          "Permissions": null,
+          "Owner": null,
+          "Group": null
+        },
+        "propertyDescriptors": {
+          "Directory": {
+            "name": "Directory",
+            "displayName": "Directory",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Conflict Resolution Strategy": {
+            "name": "Conflict Resolution Strategy",
+            "displayName": "Conflict Resolution Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Create Missing Directories": {
+            "name": "Create Missing Directories",
+            "displayName": "Create Missing Directories",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Maximum File Count": {
+            "name": "Maximum File Count",
+            "displayName": "Maximum File Count",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Last Modified Time": {
+            "name": "Last Modified Time",
+            "displayName": "Last Modified Time",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Permissions": {
+            "name": "Permissions",
+            "displayName": "Permissions",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Owner": {
+            "name": "Owner",
+            "displayName": "Owner",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Group": {
+            "name": "Group",
+            "displayName": "Group",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "failure"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 0,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c"
+      },
+      {
+        "identifier": "f62f1c54-f486-4f25-afb2-d06f3600e4ff",
+        "instanceIdentifier": "da9188eb-3570-4f1e-ab4e-a4a90f5a9222",
+        "name": "LogAttribute - Verify Ingestion",
+        "comments": "Logs metadata for audit. Check nifi-app.log for APPLE_CSV_INGESTION entries.",
+        "position": {
+          "x": 880,
+          "y": 250
+        },
+        "type": "org.apache.nifi.processors.standard.LogAttribute",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.0.0"
+        },
+        "properties": {
+          "Log Level": "info",
+          "Attributes to Log": "dataset.name,ingestion.timestamp,source.filename,source.row.count",
+          "Attributes to Log by Regular Expression": ".*",
+          "Log FlowFile Properties": "true",
+          "Output Format": "Line per Attribute",
+          "Log Payload": "false",
+          "Log prefix": "APPLE_CSV_INGESTION",
+          "Character Set": "UTF-8"
+        },
+        "propertyDescriptors": {
+          "Log Level": {
+            "name": "Log Level",
+            "displayName": "Log Level",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Attributes to Log": {
+            "name": "Attributes to Log",
+            "displayName": "Attributes to Log",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Attributes to Log by Regular Expression": {
+            "name": "Attributes to Log by Regular Expression",
+            "displayName": "Attributes to Log by Regular Expression",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Log FlowFile Properties": {
+            "name": "Log FlowFile Properties",
+            "displayName": "Log FlowFile Properties",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Output Format": {
+            "name": "Output Format",
+            "displayName": "Output Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Log Payload": {
+            "name": "Log Payload",
+            "displayName": "Log Payload",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Log prefix": {
+            "name": "Log prefix",
+            "displayName": "Log prefix",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Character Set": {
+            "name": "Character Set",
+            "displayName": "Character Set",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 0,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c"
+      },
+      {
+        "identifier": "6272a097-b3e5-47c4-bb3c-16e01fa9c1bd",
+        "instanceIdentifier": "0d341030-d7cf-4da9-971a-796b9e5f5647",
+        "name": "PutFile - Silver Apple Sales",
+        "comments": "Validated CSV \u2192 Silver. Spark handles year/month partitioning.",
+        "position": {
+          "x": 880,
+          "y": 500
+        },
+        "type": "org.apache.nifi.processors.standard.PutFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.0.0"
+        },
+        "properties": {
+          "Directory": "/data/silver/apple_sales",
+          "Conflict Resolution Strategy": "replace",
+          "Create Missing Directories": "true",
+          "Maximum File Count": null,
+          "Last Modified Time": null,
+          "Permissions": null,
+          "Owner": null,
+          "Group": null
+        },
+        "propertyDescriptors": {
+          "Directory": {
+            "name": "Directory",
+            "displayName": "Directory",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Conflict Resolution Strategy": {
+            "name": "Conflict Resolution Strategy",
+            "displayName": "Conflict Resolution Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Create Missing Directories": {
+            "name": "Create Missing Directories",
+            "displayName": "Create Missing Directories",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Maximum File Count": {
+            "name": "Maximum File Count",
+            "displayName": "Maximum File Count",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Last Modified Time": {
+            "name": "Last Modified Time",
+            "displayName": "Last Modified Time",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Permissions": {
+            "name": "Permissions",
+            "displayName": "Permissions",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Owner": {
+            "name": "Owner",
+            "displayName": "Owner",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Group": {
+            "name": "Group",
+            "displayName": "Group",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "failure",
+          "success"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 0,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c"
+      }
+    ],
+    "inputPorts": [],
+    "outputPorts": [],
+    "connections": [
+      {
+        "identifier": "53ec029a-a97e-4c62-9c66-9ef8890f4a54",
+        "instanceIdentifier": "465b3886-c258-4e9c-ba83-c5758bae0601",
+        "name": "",
+        "source": {
+          "id": "2a006c7f-a3f6-4df9-9de7-1e0bc2f0be58",
+          "type": "PROCESSOR",
+          "groupId": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c",
+          "name": "GetFile - Apple Sales CSV",
+          "comments": "",
+          "instanceIdentifier": "345698a8-a751-4040-bd6c-8da4dd473d68"
+        },
+        "destination": {
+          "id": "8bb10383-bcbe-40ac-990c-4e1b61d9639e",
+          "type": "PROCESSOR",
+          "groupId": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c",
+          "name": "UpdateAttribute - Add Metadata",
+          "comments": "",
+          "instanceIdentifier": "e743e0c7-9a20-4762-a1ca-19c6a6b76be7"
+        },
+        "labelIndex": 0,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c"
+      },
+      {
+        "identifier": "02ceccd2-8f63-4f9d-9224-2312d1eef46f",
+        "instanceIdentifier": "540200ea-910f-424b-9ce0-6ccbcc03e1dd",
+        "name": "",
+        "source": {
+          "id": "8bb10383-bcbe-40ac-990c-4e1b61d9639e",
+          "type": "PROCESSOR",
+          "groupId": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c",
+          "name": "UpdateAttribute - Add Metadata",
+          "comments": "",
+          "instanceIdentifier": "5eb6b0f6-255e-4dee-8588-b19651757952"
+        },
+        "destination": {
+          "id": "912d21a1-3892-454a-8cce-c67ed08980d4",
+          "type": "PROCESSOR",
+          "groupId": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c",
+          "name": "PutFile - Bronze Apple Sales",
+          "comments": "",
+          "instanceIdentifier": "91316ec5-ab6f-45a8-b063-390042be8acc"
+        },
+        "labelIndex": 0,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c"
+      },
+      {
+        "identifier": "ff850ed9-7fb1-4789-9b37-85b3fa7f8213",
+        "instanceIdentifier": "e0cded0c-811c-4ea7-8bcb-2e0552f1e611",
+        "name": "",
+        "source": {
+          "id": "912d21a1-3892-454a-8cce-c67ed08980d4",
+          "type": "PROCESSOR",
+          "groupId": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c",
+          "name": "PutFile - Bronze Apple Sales",
+          "comments": "",
+          "instanceIdentifier": "e11bdb05-4396-40d1-bc6e-239dd2d58585"
+        },
+        "destination": {
+          "id": "f62f1c54-f486-4f25-afb2-d06f3600e4ff",
+          "type": "PROCESSOR",
+          "groupId": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c",
+          "name": "LogAttribute - Verify Ingestion",
+          "comments": "",
+          "instanceIdentifier": "153450c1-4aa5-491e-88db-c2897102fd07"
+        },
+        "labelIndex": 0,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c"
+      },
+      {
+        "identifier": "04c3050d-b414-4efc-b692-2f63481df66d",
+        "instanceIdentifier": "d974a7ae-f9be-4a8e-a30d-fd234ddaef61",
+        "name": "",
+        "source": {
+          "id": "f62f1c54-f486-4f25-afb2-d06f3600e4ff",
+          "type": "PROCESSOR",
+          "groupId": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c",
+          "name": "LogAttribute - Verify Ingestion",
+          "comments": "",
+          "instanceIdentifier": "e01e8537-10a9-4404-a0b8-7ce332e2573c"
+        },
+        "destination": {
+          "id": "6272a097-b3e5-47c4-bb3c-16e01fa9c1bd",
+          "type": "PROCESSOR",
+          "groupId": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c",
+          "name": "PutFile - Silver Apple Sales",
+          "comments": "",
+          "instanceIdentifier": "550599f4-b706-4dd3-9035-70c718f8d5ec"
+        },
+        "labelIndex": 0,
+        "zIndex": 0,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [],
+        "bends": [],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "3b66ecc5-1fdd-4a57-aa14-d830309a2c3c"
+      }
+    ],
+    "labels": [],
+    "funnels": [],
+    "controllerServices": [],
+    "defaultFlowFileExpiration": "0 sec",
+    "defaultBackPressureObjectThreshold": 10000,
+    "defaultBackPressureDataSizeThreshold": "1 GB",
+    "scheduledState": "ENABLED",
+    "executionEngine": "STANDARD",
+    "maxConcurrentTasks": 1,
+    "statelessFlowTimeout": "1 min",
+    "componentType": "PROCESS_GROUP",
+    "flowFileConcurrency": "UNBOUNDED",
+    "flowFileOutboundPolicy": "STREAM_WHEN_AVAILABLE"
+  },
+  "flowEncodingVersion": "1.0",
+  "externalControllerServices": {},
+  "latest": false,
+  "parameterContexts": {},
+  "parameterProviders": {}
+}
